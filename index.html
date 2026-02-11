@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>30 Day ML Challenge</title>
+
+  <style>
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      padding: 20px;
+    }
+
+    .box {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f9f9f9;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+    }
+
+    .completed .txt {
+      color: green;
+      font-weight: bold;
+    }
+
+    .txt {
+      flex: 1;
+    }
+
+    .del {
+      background: red;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+
+    .add {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .add input {
+      flex: 1;
+      padding: 10px;
+    }
+    
+    .add button {
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 10%;
+      border-width: 1px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h1>30 Day Machine Learning Challenge</h1>
+
+    <div class="add">
+      <select id="yearSelect">
+        <option value="">Select Year</option>
+        <option value="2024">2024</option>
+        <option value="2025">2025</option>
+        <option value="2026">2026</option>
+      </select>
+
+      <select id="monthSelect">
+        <option value="">Select Month</option>
+        <option value="january">January</option>
+        <option value="february">February</option>
+        <option value="march">March</option>
+        <option value="april">April</option>
+        <option value="may">May</option>
+        <option value="june">June</option>
+        <option value="july">July</option>
+        <option value="august">August</option>
+        <option value="september">September</option>
+        <option value="october">October</option>
+        <option value="november">November</option>
+        <option value="december">December</option>
+      </select>
+
+      <button id="searchBtn">Search</button>
+    </div>
+
+
+
+    <template id="taskTemplate">
+      <div class="task">
+        <input type="checkbox" />
+        <span class="txt"></span>
+        <button class="del">Delete</button>
+      </div>
+    </template>
+
+
+    <div id="list"></div>
+
+    <div class="add">
+      <input type="text" id="inp" placeholder="Add new task..." />
+      <button id="addBtn">Add Task</button>
+    </div>
+  </div>
+
+  <!-- Firebase CDN -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script src="firebase.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
