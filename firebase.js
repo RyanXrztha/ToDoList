@@ -7,8 +7,6 @@ const firebaseConfig = {
   appId: "1:666523630852:web:b28bbc2b0d4651498b2451"
 };
 
-// Initialize Firebase
 firebase.initializeApp(firebaseConfig);
 
-// Firestore reference
 const db = firebase.firestore();
