@@ -42,18 +42,15 @@ searchButton.addEventListener("click", () => {
     return;
   }
 
-
-  if (unsubscribe) unsubscribe();
-
   list.innerHTML = "";
-  
-  unsubscribe = db.collection("years").doc(selectedYear).collection("months").doc(selectedMonth).collection("tasks")
-                  .orderBy("createdAt").onSnapshot(snapshot => {
-                    list.innerHTML = "";
-                    snapshot.forEach(doc => {
-                    renderTask(doc.id, doc.data(), selectedYear, selectedMonth);
-                    });
-                  });
+
+  db.collection("years").doc(selectedYear).collection("months").doc(selectedMonth).collection("tasks")
+    .orderBy("createdAt").onSnapshot(snapshot => {
+      list.innerHTML = "";
+      snapshot.forEach(doc => {
+        renderTask(doc.id, doc.data(), selectedYear, selectedMonth);
+      });
+    });
 });
 
 
